@@ -1,0 +1,54 @@
+{
+  "name": "kakuyomu-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Kakuyomu (カクヨム) — search novels, read details, episode lists, chapter content and rankings. No account needed.",
+  "type": "module",
+  "bin": {
+    "kakuyomu-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/unit.test.mjs",
+    "test:live": "npm run build && node test/live.mjs",
+    "prepublishOnly": "npm run build && npm test",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "kakuyomu",
+    "kadokawa",
+    "web-novel",
+    "mcp",
+    "model-context-protocol",
+    "mcp-server"
+  ],
+  "author": "shumiq",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shumiq/kakuyomu-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shumiq/kakuyomu-mcp/issues"
+  },
+  "homepage": "https://github.com/shumiq/kakuyomu-mcp#readme",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "cheerio": "^1.0.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
